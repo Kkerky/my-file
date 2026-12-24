@@ -1,3 +1,12 @@
+ConfigurationData
+| where TimeGenerated >= ago(30d)
+| where _ResourceId endswith "/virtualMachines/P5230-ITOM1-AD01"
+| where ConfigDataType =~ "Software"
+| project TimeGenerated, Computer, SoftwareName, CurrentVersion
+| order by TimeGenerated desc
+| take 20
+
+
 下面是日本人会议用的日语版，可以直接当成你的应答备忘。
 
 **冒頭説明**
